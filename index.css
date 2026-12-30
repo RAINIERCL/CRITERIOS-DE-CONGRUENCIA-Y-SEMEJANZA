@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #eaf1fb;
+    color: #0f172a;
+  }
+
+  html.dark,
+  html.dark body,
+  html.dark #root {
+    background-color: #0b1224;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+.drafting-grid {
+  background-color: #eef4fc;
+  background-image:
+    radial-gradient(circle at 1.2px 1.2px, rgba(2, 132, 199, 0.24) 1.2px, transparent 0),
+    linear-gradient(to right, rgba(30, 64, 175, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 64, 175, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px, 140px 140px, 140px 140px;
+}
+
+.dark .drafting-grid {
+  background-color: #0e172d;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(56, 189, 248, 0.22) 1px, transparent 0),
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px, 140px 140px, 140px 140px;
+}
+
+.hero-backdrop {
+  background-color: #eaf1fb;
+  background-image:
+    radial-gradient(ellipse 58% 52% at 74% 40%, rgba(14, 165, 233, 0.16), transparent 70%),
+    radial-gradient(ellipse 46% 44% at 18% 82%, rgba(249, 115, 22, 0.12), transparent 70%),
+    radial-gradient(circle at 1.2px 1.2px, rgba(30, 64, 175, 0.14) 1.2px, transparent 0);
+  background-size: auto, auto, 28px 28px;
+}
+
+.dark .hero-backdrop {
+  background-color: #0b1224;
+  background-image:
+    radial-gradient(ellipse 60% 55% at 72% 42%, rgba(56, 189, 248, 0.15), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 20% 80%, rgba(251, 146, 60, 0.12), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.13) 1px, transparent 0);
+  background-size: auto, auto, 28px 28px;
+}
+
+.triangle-layer {
+  touch-action: none;
+  will-change: transform;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"].angle-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].angle-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+}
+
+.dark input[type="range"].angle-slider::-webkit-slider-runnable-track {
+  background: #1e2d4a;
+}
+
+input[type="range"].angle-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #0284c7;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+  margin-top: -6px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.dark input[type="range"].angle-slider::-webkit-slider-thumb {
+  background: #38bdf8;
+  border-color: #0f172a;
+}
+
+input[type="range"].angle-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"].angle-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+}
+
+.dark input[type="range"].angle-slider::-moz-range-track {
+  background: #1e2d4a;
+}
+
+input[type="range"].angle-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #0284c7;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+}
+
+.dark input[type="range"].angle-slider::-moz-range-thumb {
+  background: #38bdf8;
+  border-color: #0f172a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
